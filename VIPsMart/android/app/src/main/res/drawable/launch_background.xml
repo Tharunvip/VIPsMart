@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Flutter splash in lib/features/auth_role/auth_screens.dart draws the
+     animated brand mark immediately after this window appears, so the native
+     layer stays a flat brand-black to avoid a white flash. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/brand_black" />
+</layer-list>
