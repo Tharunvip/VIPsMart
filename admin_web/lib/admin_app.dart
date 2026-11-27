@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -18,10 +19,15 @@ Future<void> main() async {
 }
 
 class VIPsMartAdminApp extends StatefulWidget {
-  const VIPsMartAdminApp({this.store, super.key});
+  const VIPsMartAdminApp({
+    this.store,
+    this.allowOfflinePreview = kDebugMode,
+    super.key,
+  });
 
   /// Shared marketplace state. Tests may inject an isolated in-memory store.
   final MarketplaceStore? store;
+  final bool allowOfflinePreview;
 
   @override
   State<VIPsMartAdminApp> createState() => _VIPsMartAdminAppState();
@@ -39,7 +45,9 @@ class _VIPsMartAdminAppState extends State<VIPsMartAdminApp> {
       // a stale saved session that is no longer an admin is bounced out.
       final path = state.uri.path;
       if (path == '/login') return null;
-      if (!AdminBackend.available) return null; // offline/local demo mode
+      if (!AdminBackend.available) {
+        return widget.allowOfflinePreview ? null : '/login';
+      }
       return AdminBackend.currentUser != null ? null : '/login';
     },
     routes: [
@@ -3868,7 +3876,6 @@ class _ImagePickField extends StatelessWidget {
     );
   }
 }
-
 
 /// Renders a catalog image from either an http(s) URL or a base64 data URI
 /// (`data:image/<ext>;base64,...`). Falls back to a placeholder on error so a

@@ -5,6 +5,21 @@ import 'package:vipsmart_admin/admin_app.dart';
 import 'package:vipsmart_admin/data/marketplace_store.dart';
 
 void main() {
+  testWidgets('production-style app requires admin sign-in offline', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      VIPsMartAdminApp(
+        store: MarketplaceStore.inMemory(),
+        allowOfflinePreview: false,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Admin email'), findsOneWidget);
+    expect(find.text('Password'), findsOneWidget);
+  });
+
   testWidgets('admin opens with an empty marketplace', (tester) async {
     // The sidebar only shows at desktop widths; use one so nav taps work.
     tester.view.physicalSize = const Size(1440, 900);

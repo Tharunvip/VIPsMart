@@ -30,6 +30,8 @@ For the first deployment, set the repository's **Settings → Pages → Build an
 deployment → Source** to **GitHub Actions**. The hosted console still requires
 a configured Supabase project and an administrator account present in
 `admin_roles`.
+Offline preview is available only in debug builds; release builds require the
+admin sign-in gate even when Supabase is unavailable.
 
 ## Marketplace responsibilities
 
