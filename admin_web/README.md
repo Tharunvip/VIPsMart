@@ -26,8 +26,10 @@ flutter build web
 
 For GitHub Pages, the repository workflow builds with the project base path
 and deploys to `https://tharunvip.github.io/VIPsMart/` after a push to `main`.
-The hosted console still requires a configured Supabase project and an
-administrator account present in `admin_roles`.
+For the first deployment, set the repository's **Settings → Pages → Build and
+deployment → Source** to **GitHub Actions**. The hosted console still requires
+a configured Supabase project and an administrator account present in
+`admin_roles`.
 
 ## Marketplace responsibilities
 

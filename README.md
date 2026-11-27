@@ -27,6 +27,8 @@ flutter run -d chrome
 
 The admin console is built and deployed to GitHub Pages by
 `.github/workflows/deploy-admin.yml` whenever changes are pushed to `main`.
+For the first deployment, set **Settings → Pages → Build and deployment →
+Source** to **GitHub Actions** in the repository.
 After the first successful deployment, it will be available at
 `https://tharunvip.github.io/VIPsMart/`. The hosted console still uses the
 configured Supabase project for administrator sign-in and cloud data; only
